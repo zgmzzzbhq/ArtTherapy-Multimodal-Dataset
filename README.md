@@ -4,11 +4,21 @@ Analysis and data-processing scripts for the revised manuscript. The dataset com
 
 ## Environment
 
-Create a Python environment and install `pip install -r requirements.txt`. Direct dependency versions are pinned to the authors' verified local environment. The interpreter used for release preparation is Python 3.11.9; this is not an independent clean-environment reproduction test. No external translation service is required. Fonts and rendering may differ across platforms.
+Create a Python environment and install `pip install -r requirements.txt`. Direct dependency versions are pinned in `requirements.txt` to the local analysis environment. Python 3.11.9 was recorded during release preparation. Steps 04–11 were successfully executed together in public mode in the local environment using the revised tabular data, reproducing the statistical summaries and Figures 3–7. Steps 01–03 were tested individually; an end-to-end full-mode test and an independent clean-environment reproduction test have not yet been documented. No external translation service is required. Fonts and rendering may differ across platforms.
 
 ## Public-data reproduction (recommended)
 
-Obtain the approved revised dataset from the associated Science Data Bank record (https://doi.org/10.57760/sciencedb.34568; verify the released revision before analysis). Place `metadata.csv` and `open_feedback.csv` in `dataset_draft/` beside the scripts. Run:
+The associated Science Data Bank record is https://doi.org/10.57760/sciencedb.34568. Public-data reproduction requires the approved revised version of the tabular dataset, not the earlier release. The availability of that revision must be confirmed before running the analysis. Place `metadata.csv` and `open_feedback.csv` in `dataset_draft/` beside the scripts, creating the directory if necessary. The required layout is:
+
+```text
+repository/
+├── run_all.py
+└── dataset_draft/
+    ├── metadata.csv
+    └── open_feedback.csv
+```
+
+Run:
 
 ```bash
 python run_all.py --mode public
@@ -50,4 +60,9 @@ Paired differences are post minus pre. Two-sided paired t-tests are primary, wit
 
 ## Privacy and release checks
 
-The `.gitignore` intentionally allows only reviewed scripts and documentation at the repository root. It does not remove files that Git already tracks. Inspect `git status` and `git ls-files` before committing. Do not publish raw questionnaires, translation mappings, participant-level intermediate reports, unreviewed free text, or audiovisual recordings through this code repository. Obtain approval for any data release and resolve outstanding demographic discrepancies first. Public reproduction is conditional on access to the approved revised tabular dataset. No license for data or code is asserted here; the research team should determine the appropriate license before publication.
+The `.gitignore` intentionally allows only reviewed scripts and documentation at the repository root. It does not remove files that Git already tracks. Inspect `git status` and `git ls-files` before committing. Do not publish raw questionnaires, translation mappings, participant-level intermediate reports, unreviewed free text, or audiovisual recordings through this code repository. Obtain approval for any data release and resolve outstanding demographic discrepancies first. Public reproduction is conditional on access to the approved revised tabular dataset. 
+
+## License
+
+The analysis code in this repository is licensed under the MIT License; see `LICENSE` for the copyright notice and full terms. This license applies to the code and its associated software documentation, not to the research dataset, original questionnaires, participant responses, or audiovisual recordings. Access to and reuse of research data remain subject to the applicable dataset terms, ethical requirements, and access restrictions.
+
