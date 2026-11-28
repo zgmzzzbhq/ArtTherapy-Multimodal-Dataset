@@ -1,0 +1,23 @@
+# Ignore all files by default
+*
+
+# Allow reproducibility scripts
+!01_data_validation.py
+!02_questionnaire_scoring.py
+!03_dataset_construction.py
+!04_descriptive_statistics.py
+!05_paired_statistical_analysis.py
+!06_bootstrap_analysis.py
+!07_radar_visualization.py
+!08_stress_source_analysis.py
+!09_text_preprocessing.py
+!10_word_frequency_analysis.py
+!11_wordcloud_visualization.py
+!run_all.py
+
+# Allow documentation and configuration
+!README.md
+!requirements.txt
+!.gitignore
+!LICENSE
+!CITATION.cff
